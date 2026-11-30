@@ -93,7 +93,7 @@ Rows follow the order of `docs/skills.md`. HumanLayer paths are relative to the 
 | `skills/arena` | pstack | `skills/arena/SKILL.md` | verbatim | Runners are `delegate_task` children in worktrees. |
 | `skills/architect` | pstack | `skills/architect/SKILL.md` at `aaeb0ea` | verbatim | Byte-identical. A large or contested design runs `arena`, which picks the runners. |
 | `skills/swarm` | pstack | `skills/swarm/SKILL.md` | verbatim | Workers are `delegate_task` children in worktrees. |
-| `skills/interrogate` | pstack | `skills/interrogate/SKILL.md` at `aaeb0ea` | verbatim | Adversaries are one child per provider family on its top model, or one on a model the user names. |
+| `skills/interrogate` | pstack | `skills/interrogate/SKILL.md` at `aaeb0ea` | verbatim | Adversaries are one child per provider family on its top model at `medium` effort, or one on a model the user names. |
 | `skills/tdd` | pstack | `skills/tdd/SKILL.md` | verbatim | Frontmatter only. |
 | `skills/blast-radius` | pstack | `skills/blast-radius/SKILL.md` | verbatim | Frontmatter only. |
 | `skills/benchmark-checklist` | pstack | `skills/benchmark-checklist/SKILL.md` | modified | One added bullet requires production evidence for deployed-service latency. |

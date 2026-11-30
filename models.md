@@ -5,7 +5,7 @@ This is the one place roles map to a model family and effort, as the Relay rule 
 | Tier | Role | Skills | Family | Effort |
 |---|---|---|---|---|
 | Top | Orchestrator threads | `implement` | newest Fable (Claude) or Astra (Codex) | `medium` |
-| Top | Interrogate adversaries | `interrogate` | newest Fable (Claude) or Astra (Codex), one adversary per provider family that can run child tasks | `xhigh` |
+| Top | Interrogate adversaries | `interrogate` | newest Fable (Claude) or Astra (Codex), one adversary per provider family that can run child tasks | `medium` |
 | Top | Arena cross-judge | `arena` | newest Fable (Claude) or Astra (Codex), one judge, from a family other than the parent's when possible | `xhigh` |
 | Top | Eval judge | `eval` | newest Fable (Claude) or Astra (Codex), per `arena`'s cross-judge | `xhigh` |
 | Top | Why synthesizer | `why` | newest Fable (Claude) or Astra (Codex) | `xhigh` |
