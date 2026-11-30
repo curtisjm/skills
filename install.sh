@@ -20,7 +20,8 @@ prune() {
 }
 
 link_dir "$HOME/.claude/skills"   # Claude Code
-link_dir "$HOME/.agents/skills"   # Codex, Antigravity, and other AGENTS.md-aware tools
+link_dir "$HOME/.agents/skills"   # Codex, the agy CLI, and other AGENTS.md-aware tools
+link_dir "$HOME/.gemini/config/skills"   # Antigravity in T3 Code, whose agy profile links only this folder
 
 mkdir -p "$HOME/.claude/agents"
 for f in "$repo"/agents/*.md; do ln -sfn "$f" "$HOME/.claude/agents/$(basename "$f")"; done
