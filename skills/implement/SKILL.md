@@ -35,12 +35,12 @@ Then end the turn. Each child's completion wakes this thread.
 
 Its last line says which of these happened:
 
-- **`PR open`** (`pr`, and `ops` with a PR): the PR is open with the inner loop clean. Call `link_pull_request` and `watch_pull_request` on it, then end the turn. A child cannot wait on bots, so this thread does the waiting.
+- **`PR open`** (`pr`, and `ops` with a PR): the PR is open with the inner loop clean. Call `link_pull_request` and `watch_pull_request` on it, then end the turn. A child cannot wait on Bo, so this thread does the waiting.
 - **`round {n}: pushed {sha}`**: an outer-loop round pushed fixes. The watch persists across pushes, so end the turn and wait for the next wakeup.
 - **`done`**: the report is written. For a PR item, `unwatch_pull_request`. Read `{TASKDIR}/reports/{id}.md`. Sub-issue → In Review (`pr`, `ops`: a PR is open and waiting on the user) or Done (`test`, when the checks passed).
 - **`blocked`**: relay its NEEDS FROM USER block to the user as numbered steps and stop there; the sub-issue stays In Progress. The user's answer goes to a new child for the item, with the answer in its task.
 
-**When a watched PR wakes this thread**, check that a review newer than the last push exists from each bot the repo has enabled and that CI has finished (`review-loop` outer loop, step 1, names the logins). If not, end the turn. If so, spawn a new child for the item, on the same model and title with ` round {n}` appended: `Read ~/dev/skills/worker.md before anything else. Read ~/dev/skills/skills/implement-item/SKILL.md FULLY and run its Outer-loop round for {TASKDIR} item {id}, PR {url}, round {n}. Your worktree is {worktree path} on branch {branch}.` After the fifth round, the next child writes the report with what is still open, as `review-loop` caps the loop at five rounds.
+**When a watched PR wakes this thread**, check that Bo has reviewed the current head, where the repo has Bo, and that CI has finished (`review-loop` outer loop, step 1). If not, end the turn. If so, spawn a new child for the item, on the same model and title with ` round {n}` appended: `Read ~/dev/skills/worker.md before anything else. Read ~/dev/skills/skills/implement-item/SKILL.md FULLY and run its Outer-loop round for {TASKDIR} item {id}, PR {url}, round {n}. Your worktree is {worktree path} on branch {branch}.` After the fifth round, the next child writes the report with what is still open, as `review-loop` caps the loop at five rounds.
 
 When every sub-issue of the phase is In Review or Done, the phase has converged: run `revise-plan` (it reads the phase's reports and updates `plan.md`, `plan-changelog.md`, and the next phase's sub-issue bodies; a change beyond the approved outcome becomes a proposal to the user and a pause; their ruling is applied by running `revise-plan` again). Then:
 

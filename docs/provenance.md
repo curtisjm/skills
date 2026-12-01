@@ -114,7 +114,7 @@ Rows follow the order of `docs/skills.md`. HumanLayer paths are relative to the 
 | `skills/catch-up` | pstack | `skills/ketchup/SKILL.md` | verbatim | Renamed from `ketchup` with `/visualize` mapped to `html_render`. |
 | `skills/recall` | pstack | `skills/recall/SKILL.md` | modified | Transcript paths mapped and the `automate-me` routing dropped. |
 | `skills/reflect` | pstack | `skills/reflect/SKILL.md` at `aaeb0ea` | modified | The apply step opens a PR here and the backlog goes to Linear Triage. |
-| `skills/correct` | pstack | `skills/correct/SKILL.md` | modified | Mistakes come from review bot threads and fixes ship through `describe-pr` and `review-loop`. |
+| `skills/correct` | pstack | `skills/correct/SKILL.md` | modified | Mistakes come from review threads and fixes ship through `describe-pr` and `review-loop`. |
 | `skills/eval` | pstack | `skills/poteto-mode/playbooks/eval.md` | modified | One added sentence scopes it to behavior-changing PRs to this repo. |
 | `skills/sharpen` | pstack | `skills/sharpen/SKILL.md` | verbatim | Byte-identical to `aaeb0ea`. |
 | `skills/bro` | pstack | `skills/bro/SKILL.md` | verbatim | Byte-identical. |

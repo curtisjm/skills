@@ -1,6 +1,6 @@
 # Review bot triage
 
-Use this reference when the review loop (`../SKILL.md`) handles CodeRabbit and Copilot or review-automation comments. The goal is not to ignore the review bots by default. The goal is to stop treating every comment as a required code change.
+Use this reference when the review loop (`../SKILL.md`) handles Bo or other review-automation comments. The goal is not to ignore the review bots by default. The goal is to stop treating every comment as a required code change.
 
 ## Decision rubric
 

@@ -27,4 +27,4 @@ mkdir -p "$HOME/.claude/agents"
 for f in "$repo"/agents/*.md; do ln -sfn "$f" "$HOME/.claude/agents/$(basename "$f")"; done
 prune "$HOME/.claude/agents"
 
-for c in gh plannotator roborev coderabbit bun jq rg mise; do command -v "$c" >/dev/null || echo "missing: $c" >&2; done
+for c in gh plannotator roborev bun jq rg mise; do command -v "$c" >/dev/null || echo "missing: $c" >&2; done
