@@ -33,14 +33,15 @@ Then end the turn. Each child's completion wakes this thread.
 
 ## When a child finishes
 
-Its last line says which of these happened:
+Retain the child’s review summary and pass the accumulated strategy, seal fallbacks, retry history and triage decisions to every follow-up child for its final report. Its last line says which of these happened:
 
-- **`PR open`** (`pr`, and `ops` with a PR): the PR is open with the inner loop clean. Call `link_pull_request` and `watch_pull_request` on it, then end the turn. A child cannot wait on Bo, so this thread does the waiting.
-- **`round {n}: pushed {sha}`**: an outer-loop round pushed fixes. The watch persists across pushes, so end the turn and wait for the next wakeup.
+- **`PR open`** (`pr`, and `ops` with a PR): the PR is open after local review, a documented fallback or an allowed skip. Call `link_pull_request` and `watch_pull_request` on it, then end the turn. A child cannot wait on Bo, so this thread does the waiting.
+- **`round {n}: pushed {sha}`**: an outer-loop round pushed fixes. Rearm `watch_pull_request` on the final pushed head, then end the turn.
+- **`round {n}: pending checks {sha}`**: CI restarted on the same head. Record the retry, keep the watch and wait for CI before starting the next round. Pass the retry history to that child so it honors the one-retry limit.
 - **`done`**: the report is written. For a PR item, `unwatch_pull_request`. Read `{TASKDIR}/reports/{id}.md`. Sub-issue → In Review (`pr`, `ops`: a PR is open and waiting on the user) or Done (`test`, when the checks passed).
-- **`blocked`**: relay its NEEDS FROM USER block to the user as numbered steps and stop there; the sub-issue stays In Progress. The user's answer goes to a new child for the item, with the answer in its task.
+- **`blocked`**: suspend automatic dispatch for this item and discard retained wakeups. Relay its NEEDS FROM USER block to the user as numbered steps and stop there; the sub-issue stays In Progress. Resume only on the user's answer, passing it and the accumulated review context to the new child.
 
-**When a watched PR wakes this thread**, check that Bo has reviewed the current head, where the repo has Bo, and that CI has finished (`review-loop` outer loop, step 1). If not, end the turn. If so, spawn a new child for the item, on the same model and title with ` round {n}` appended: `Read ~/dev/skills/worker.md before anything else. Read ~/dev/skills/skills/implement-item/SKILL.md FULLY and run its Outer-loop round for {TASKDIR} item {id}, PR {url}, round {n}. Your worktree is {worktree path} on branch {branch}.` After the fifth round, the next child writes the report with what is still open, as `review-loop` caps the loop at five rounds.
+**When a watched PR wakes this thread**, allow only one active child per item. If one is running, retain the wakeup until its handoff is recorded. For a pushed or pending result, process any retained wakeup with the updated retry history before ending the turn. Discard wakeups for blocked or completed items. Before dispatch, check that Bo has reviewed the current head, where the repo has Bo, and that CI has finished (`review-loop` outer loop, step 1). If not, end the turn. If so, spawn a new child for the item, on the same model and title with ` round {n}` appended: `Read ~/dev/skills/worker.md before anything else. Read ~/dev/skills/skills/implement-item/SKILL.md FULLY and run its Outer-loop round for {TASKDIR} item {id}, PR {url}, round {n}. Your worktree is {worktree path} on branch {branch}.` The round-five child reports any outstanding work and returns `done` even after a push. Never start a sixth round.
 
 When every sub-issue of the phase is In Review or Done, the phase has converged: run `revise-plan` (it reads the phase's reports and updates `plan.md`, `plan-changelog.md`, and the next phase's sub-issue bodies; a change beyond the approved outcome becomes a proposal to the user and a pause; their ruling is applied by running `revise-plan` again). Then:
 
