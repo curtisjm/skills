@@ -22,7 +22,7 @@ The task names `{TASKDIR}`, the item `id`, and the worktree path and branch when
 
 4. **Write `{TASKDIR}/reports/{id}.md`** now for a `test` item or an `ops` item with no PR. A PR item writes it in the Outer-loop round whose stop check holds. The report holds the PR as a link, `[repo#n](url)` (if any); what diverged from the plan and why; rulings made; review findings rejected and why; each principle applied and the decision it changed; manual verification still owed; anything later phases must know. Facts only; the orchestrator folds them into the plan. The report is written through the `unslop` skill.
 
-5. **Report** in your final message, whose last line is one of:
+5. **Report** the strategy, seal outcome or fallback reason, retries and triage decisions so the parent can pass them to later rounds. Include these facts before the last line on every handoff. End with one of:
    - `Item {id} PR open: {url}, head {sha}` after the PR opens.
    - `Item {id} done: {TASKDIR}/reports/{id}.md` once the report is written.
    - `Item {id} blocked: {reason}`, followed by a `NEEDS FROM USER via orchestrator:` block of numbered steps. Never wait on the user.
@@ -33,6 +33,7 @@ The orchestrator starts this child after CI finished and Bo reviewed the head wh
 
 - Pushed in rounds 1–4: end with `Item {id} round {n}: pushed {sha}`.
 - CI restarted without a push in rounds 1–4: report the retrigger and end with `Item {id} round {n}: pending checks {sha}`.
+- In rounds 1–4, if no further event can satisfy the stop check (for example, disputed Bo findings with no warranted fix), return `blocked` per step 5 with the verdict, evidence and decision needed.
 - When the full `review-loop` stop check holds, including Bo where enabled, finish the item. Write the report per step 4 with the review-loop facts (rounds run, findings rejected and why), and end with `Item {id} done: …`.
 - Round five ended without the stop check holding, even if you pushed: write the report with the final SHA and any outstanding findings or pending checks, and end with `Item {id} done: …`.
 

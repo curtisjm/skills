@@ -8,8 +8,11 @@ and an existing PR in draft until the final head is sealed or falls back.
    if the worktree root already contains a file or symlink named `GEMINI.md`.
    The tool writes and removes that path.
 2. Before the first push to an existing ready PR, convert it to draft with
-   `gh pr ready "$number" --undo` and verify the transition. Remember whether
-   this loop changed it. Leave a user's existing draft in draft.
+   `gh pr ready "$number" --undo` and verify the transition. Record the PR URL,
+   branch and draft transition in the task handoff (or a worktree-local file
+   under the Git directory for a standalone run). On resumption, verify that
+   the latest draft transition still matches this work before restoring ready
+   status. Leave user drafts alone. If ownership is unclear, report it.
 3. Push the clean committed branch with an upstream. Use `--force-with-lease`
    only for rewritten history. Run `roborev-seal --base "$base"` with the short
    base branch name, including the parent branch for a stack. Wait for completion.
@@ -21,7 +24,7 @@ and an existing PR in draft until the final head is sealed or falls back.
 5. Confirm the printed sealed SHA matches the current local and remote head.
    Any subsequent fix or rebase needs a fresh review. For a new PR, return to the
    opening steps in the main skill. For an existing PR, run `gh pr ready "$number"`
-   only if this loop made it draft.
+   only if this loop made it draft. Clear the record after restoration.
    Check Bo's actual verdict in the outer loop.
 
 If setup, review infrastructure or stamping fails, or findings are disputed
