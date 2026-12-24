@@ -11,6 +11,8 @@ Runs inside a worktree on a task branch. Ends only when the branch is clean thro
 
 Run this before opening a PR and whenever a fix or rebase changes its head. Status checks alone never start reviews. Work from the repo root on a clean task branch. Use the PR's actual base branch, the planned parent branch for a new stacked PR, or `main` otherwise. Fetch that branch from origin.
 
+Run `no-comments` (`~/dev/skills/skills/no-comments/SKILL.md`) on the initial diff and every fix batch, including the final batch at a review limit. Test and commit any edits before review or push.
+
 Choose the first matching strategy for the full diff against that base.
 
 - Skip local review for lockfile-only changes and service pin bumps in `valency-foundation`. Reclassify if a fix expands the diff. The outer loop still applies.
@@ -25,8 +27,6 @@ Choose the first matching strategy for the full diff against that base.
 4. **Automatically repeat step 1 after every fix.** Passing tests and hook reviews cannot replace a full re-review. Respect the selected strategy's limit. If nothing can change, report the disputed findings and follow its stop or fallback rule.
 
 For a contested item, or when the user asks, run `interrogate` (`~/dev/skills/skills/interrogate/SKILL.md`) before the PR opens; its verdict is advice, not a gate.
-
-Before the first inner review, run `no-comments` (`~/dev/skills/skills/no-comments/SKILL.md`) over the diff.
 
 If any pre-open check changes the diff, test, commit and repeat the inner loop before opening.
 
