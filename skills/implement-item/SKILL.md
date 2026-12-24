@@ -32,6 +32,7 @@ The task names `{TASKDIR}`, the item `id`, and the worktree path and branch when
 The orchestrator starts this child after CI finished and Bo reviewed the head where enabled, so do not wait for either. Run one round of `review-loop`'s outer loop in `drive` mode from its step 2 (conflicts, review threads, CI, the inner loop again after any commit) and follow the selected strategy’s push order, including re-review after fixes.
 
 - Pushed in rounds 1–4: end with `Item {id} round {n}: pushed {sha}`.
+- CI restarted without a push in rounds 1–4: report the retrigger and end with `Item {id} round {n}: pending checks {sha}`.
 - When the full `review-loop` stop check holds, including Bo where enabled, finish the item. Write the report per step 4 with the review-loop facts (rounds run, findings rejected and why), and end with `Item {id} done: …`.
 - Round five ended without the stop check holding, even if you pushed: write the report with the final SHA and any outstanding findings or pending checks, and end with `Item {id} done: …`.
 
