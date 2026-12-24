@@ -7,12 +7,14 @@ and an existing PR in draft until the final head is sealed or falls back.
    credentials. Never read or print the Vertex key. Before each run, fall back
    if the worktree root already contains a file or symlink named `GEMINI.md`.
    The tool writes and removes that path.
-2. Before the first push to an existing ready PR, convert it to draft with
-   `gh pr ready "$number" --undo` and verify the transition. Record the PR URL,
-   branch and draft transition in the task handoff (or a worktree-local file
-   under the Git directory for a standalone run). On resumption, verify that
-   the latest draft transition still matches this work before restoring ready
-   status. Leave user drafts alone. If ownership is unclear, report it.
+2. In every run, including replacement children, load any draft record from
+   the worktree's Git directory (`git rev-parse --absolute-git-dir`, file
+   `review-loop-draft.json`). Before changing a ready PR, write the PR URL,
+   branch, current head and intent there. Run `gh pr ready "$number" --undo`,
+   verify draft status and save the transition event ID before pushing.
+   On recovery and before restoring readiness, verify the PR, branch and
+   latest draft transition still match. Preserve user drafts. If ownership
+   is ambiguous, stop and report it.
 3. Push the clean committed branch with an upstream. Use `--force-with-lease`
    only for rewritten history. Run `roborev-seal --base "$base"` with the short
    base branch name, including the parent branch for a stack. Wait for completion.
